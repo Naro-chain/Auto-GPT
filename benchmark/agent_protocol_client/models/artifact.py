@@ -33,6 +33,9 @@ class Artifact(BaseModel):
         None, description="Relative path of the artifact in the agent's workspace."
     )
     __properties = ["artifact_id", "file_name", "relative_path"]
+    created_at: StrictStr = Field(..., description="Creation date of the artifact.")
+    # modified_at: StrictStr = Field(..., description="Modification date of the artifact.")
+    agent_created: bool = Field( ..., description="True if created by the agent")
 
     class Config:
         """Pydantic configuration"""
@@ -72,6 +75,9 @@ class Artifact(BaseModel):
                 "artifact_id": obj.get("artifact_id"),
                 "file_name": obj.get("file_name"),
                 "relative_path": obj.get("relative_path"),
+                "created_at": obj.get("created_at"),
+                "modifed_at": obj.get("modifed_at"),
+                "agent_created": obj.get("agent_created"),
             }
         )
         return _obj
